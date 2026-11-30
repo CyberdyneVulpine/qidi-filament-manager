@@ -30,6 +30,7 @@ Filament Manager is not endorsed or supported by QIDI. It was built from researc
 # Features
 
 - Add, remove, or hide materials from the touchscreen load menu using a web interface.
+- Group filaments by type, color, or whatever you like instead of by manufacturer.
 - Changes stay staged until Apply. Apply saves a backup, writes the catalog, and restarts Klipper and the touchscreen. It waits while a print is running.
 - Protects required filaments that would crash Klipper if removed.
 - A filament loaded in a slot has to be changed on the touchscreen before it can be hidden or removed.
