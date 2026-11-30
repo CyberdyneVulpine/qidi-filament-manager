@@ -1,6 +1,6 @@
 # Remove the filament manager service and its sudoers rule from Windows.
 #
-#   powershell -ExecutionPolicy Bypass -File uninstall.ps1 user@printer
+#   powershell -ExecutionPolicy Bypass -File uninstall.ps1 user@<printer-ip>
 #
 # Uses the ssh and scp that ship with Windows 10 and 11. The app directory
 # and the filament catalog are left in place.
@@ -8,8 +8,8 @@
 $ErrorActionPreference = "Stop"
 
 function Show-Usage {
-    Write-Host "Usage: powershell -ExecutionPolicy Bypass -File uninstall.ps1 user@printer"
-    Write-Host "  user@printer   remove the service on that machine"
+    Write-Host "Usage: powershell -ExecutionPolicy Bypass -File uninstall.ps1 user@<printer-ip>"
+    Write-Host "  user@<printer-ip>   remove the service on that machine"
     Write-Host "To uninstall on the printer itself, run bash uninstall.sh there."
 }
 
@@ -30,7 +30,7 @@ if ($args.Count -ne 1) {
 }
 $Target = [string]$args[0]
 if ($Target -notmatch '^[A-Za-z0-9._-]+@[A-Za-z0-9._-]+$') {
-    Write-Host "Expected user@printer, for example qidi@printer.local" -ForegroundColor Red
+    Write-Host "Expected user@<printer-ip>, for example qidi@192.168.1.50" -ForegroundColor Red
     exit 1
 }
 foreach ($tool in @("ssh", "scp")) {

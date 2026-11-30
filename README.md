@@ -49,7 +49,7 @@ Why some filaments are protected, and how Apply, backups, and restarts work, is 
 ```bash
 git clone https://github.com/CyberdyneVulpine/qidi-filament-manager.git
 cd qidi-filament-manager
-bash install.sh qidi@printer
+bash install.sh qidi@<printer-ip>
 ```
 
 ## Windows
@@ -57,7 +57,7 @@ bash install.sh qidi@printer
 On Windows 10 or 11, use PowerShell instead:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File install.ps1 qidi@printer
+powershell -ExecutionPolicy Bypass -File install.ps1 qidi@<printer-ip>
 ```
 
 That uses the `ssh` and `scp` that come with Windows. If they are missing, turn on OpenSSH Client under Settings > Apps > Optional features. The script copies the files with Unix line endings, then runs `install.sh` on the printer. `-ExecutionPolicy Bypass` applies only to that one run.
@@ -111,7 +111,7 @@ In testing, a firmware update did not wipe Filament Manager or the modified fila
 ## Linux
 
 ```bash
-bash uninstall.sh qidi@printer
+bash uninstall.sh qidi@<printer-ip>
 ```
 
 On the printer itself, `bash uninstall.sh`.
@@ -119,7 +119,7 @@ On the printer itself, `bash uninstall.sh`.
 ## Windows
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File uninstall.ps1 qidi@printer
+powershell -ExecutionPolicy Bypass -File uninstall.ps1 qidi@<printer-ip>
 ```
 
 From another computer the password is asked the same way as install: once to copy the script, again to connect, then once more for `sudo`. Uninstall stops the service and removes it. The app directory and the catalog stay. Delete `/home/<owner>/filament-manager` yourself if you want the files gone.

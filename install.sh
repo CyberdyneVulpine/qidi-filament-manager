@@ -1,10 +1,10 @@
 #!/bin/bash
 # Install the filament manager on a QIDI printer.
 #
-#   bash install.sh user@printer
+#   bash install.sh user@<printer-ip>
 #   bash install.sh
 #
-# With user@printer, the files are copied over SSH and installed there.
+# With user@<printer-ip>, the files are copied over SSH and installed there.
 # SSH asks for the password once per connection, then sudo asks again.
 # With no host, install on this machine. No password is stored.
 
@@ -28,8 +28,8 @@ FILES=(
 )
 
 usage() {
-  echo "Usage: bash install.sh [user@printer]"
-  echo "  user@printer   copy this directory to that machine and install it"
+  echo "Usage: bash install.sh [user@<printer-ip>]"
+  echo "  user@<printer-ip>   copy this directory to that machine and install it"
   echo "  no argument    install on this machine"
 }
 
@@ -176,7 +176,7 @@ else:
 remote_install() {
   local target=$1
   if [[ ! "$target" =~ ^[A-Za-z0-9._-]+@[A-Za-z0-9._-]+$ ]]; then
-    echo "Expected user@printer, for example qidi@printer.local" >&2
+    echo "Expected user@<printer-ip>, for example qidi@192.168.1.50" >&2
     exit 1
   fi
   local file

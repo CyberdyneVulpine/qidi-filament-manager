@@ -1,7 +1,7 @@
 #!/bin/bash
 # Remove the filament manager service and its sudoers rule.
 #
-#   bash uninstall.sh user@printer
+#   bash uninstall.sh user@<printer-ip>
 #   bash uninstall.sh
 #
 # The app directory and the filament catalog are left in place.
@@ -11,8 +11,8 @@ set -euo pipefail
 SCRIPT=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 
 usage() {
-  echo "Usage: bash uninstall.sh [user@printer]"
-  echo "  user@printer   remove the service on that machine"
+  echo "Usage: bash uninstall.sh [user@<printer-ip>]"
+  echo "  user@<printer-ip>   remove the service on that machine"
   echo "  no argument    remove the service on this machine"
 }
 
@@ -46,7 +46,7 @@ local_uninstall() {
 remote_uninstall() {
   local target=$1
   if [[ ! "$target" =~ ^[A-Za-z0-9._-]+@[A-Za-z0-9._-]+$ ]]; then
-    echo "Expected user@printer, for example qidi@printer.local" >&2
+    echo "Expected user@<printer-ip>, for example qidi@192.168.1.50" >&2
     exit 1
   fi
   echo "Connecting to ${target}."

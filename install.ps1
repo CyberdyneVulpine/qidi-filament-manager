@@ -1,6 +1,6 @@
 # Install the filament manager on a QIDI printer from Windows.
 #
-#   powershell -ExecutionPolicy Bypass -File install.ps1 user@printer
+#   powershell -ExecutionPolicy Bypass -File install.ps1 user@<printer-ip>
 #
 # Uses the ssh and scp that ship with Windows 10 and 11. The files are
 # copied with LF line endings, then install.sh runs on the printer.
@@ -27,8 +27,8 @@ $BinaryFiles = @(
 $Files = $TextFiles + $BinaryFiles
 
 function Show-Usage {
-    Write-Host "Usage: powershell -ExecutionPolicy Bypass -File install.ps1 user@printer"
-    Write-Host "  user@printer   copy this directory to that machine and install it"
+    Write-Host "Usage: powershell -ExecutionPolicy Bypass -File install.ps1 user@<printer-ip>"
+    Write-Host "  user@<printer-ip>   copy this directory to that machine and install it"
     Write-Host "To install on the printer itself, run bash install.sh there."
 }
 
@@ -49,7 +49,7 @@ if ($args.Count -ne 1) {
 }
 $Target = [string]$args[0]
 if ($Target -notmatch '^[A-Za-z0-9._-]+@[A-Za-z0-9._-]+$') {
-    Write-Host "Expected user@printer, for example qidi@printer.local" -ForegroundColor Red
+    Write-Host "Expected user@<printer-ip>, for example qidi@192.168.1.50" -ForegroundColor Red
     exit 1
 }
 foreach ($tool in @("ssh", "scp")) {
