@@ -18,6 +18,7 @@ $TextFiles = @(
     "install.sh",
     "uninstall.sh",
     "README.md",
+    "technical-notes.md",
     "filament-manager.service"
 )
 $BinaryFiles = @(
