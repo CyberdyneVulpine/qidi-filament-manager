@@ -129,3 +129,7 @@ Logs: `journalctl -u filament-manager.service -e`
 # Network & Security
 
 The service listens on every interface and does not ask for a login, same as Fluidd and Moonraker on a stock QIDI. Do not forward this port to the internet.
+
+# License
+
+[MIT](LICENSE). Keep the copyright notice when you reuse or redistribute it.
